@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student CRUD</title>
+</head>
+<body>
+
+<h2>Add Student</h2>
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    Name:<input type="text" name="student_name" required><br><br>
+    Roll Number: <input type="number" name="roll_number" required><br><br>
+    Course:<input type="text" name="acourse_name" required><br><br>
+    Email:<input type="email" name="email" required><br><br>
+    Image URL:<input type="text" name="image"><br><br>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<h2>Session and Cookie Data</h2>
+
+<h3>Session Data</h3>
+<p><b>Last Student (Session):</b> {{ last_student_session }}</p>
+<p><b>Visit Count:</b> {{ visit_count }}</p>
+
+<h3>Cookie Data</h3>
+<p><b>Last Student (Cookie):</b> {{ last_student_cookie }}</p>
+<p><b>Last Course:</b> {{ last_course }}</p>
+
+<!-- Buttons -->
+<form method="post">
+    {% csrf_token %}
+    <button name="action" value="clear_session">Clear Session</button>
+</form>
+
+<form method="post">
+    {% csrf_token %}
+    <button name="action" value="clear_cookies">Clear Cookies</button>
+</form>
+
+<hr>
+
+<h2>Students List</h2>
+
+<table border="1" width="60%">
+<tr>
+    <th>Name</th>
+    <th>Roll Number</th>
+    <th>Course</th>
+    <th>Email</th>
+    <th>Image</th>
+    <th>Actions</th>
+</tr>
+
+{% for student in students %}
+<tr>
+    <td>{{ student.student_name }}</td>
+    <td>{{ student.roll_number }}</td>
+    <td>{{ student.course_name }}</td>
+    <td>{{ student.email }}</td>
+    <td>
+        <img src="{{ student.image }}" width="50" height="50" style="border-radius:50%;">
+    </td>
+    <td>
+        <a href="{% url 'update_student' student.id %}">Edit</a> |
+        <a href="{% url 'delete_student' student.id %}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

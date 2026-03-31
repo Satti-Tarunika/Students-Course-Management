@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Course Registration</title>
+</head>
+<body>
+<h2>Add Student Course</h2>
+<form method="POST">
+    {% csrf_token %}
+    Name:
+    <input type="text" name="student_name"><br><br>
+    Roll Number:
+    <input type="number" name="roll_number"><br><br>
+    Course:
+    <input type="text" name="course_name"><br><br>
+    Email:
+    <input type="email" name="email"><br><br>
+    <button type="submit">Save</button>
+</form>
+{% if name %}
+    <h3 style="color:green;">Last Added Student: {{ name }}</h3>
+{% endif %}
+
+<hr>
+<h2>Registered Students</h2>
+<ul>
+    {% for student in students %}
+        <li>
+            <b>{{ student.student_name }}</b><br>
+            Roll: {{ student.roll_number }}<br>
+            Course: {{ student.course_name }}<br>
+            Email: {{ student.email }}
+        </li>
+        <br>
+    {% empty %}
+        <li>No Students Registered</li>
+    {% endfor %}
+</ul>
+</body>
+</html>
